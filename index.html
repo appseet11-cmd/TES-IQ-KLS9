@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes IQ - SMP Negeri 56 Jakarta</title>
+<style>
+:root{--primary:#1a237e;--secondary:#0d47a1;--accent:#ff6f00;--success:#2e7d32;--danger:#c62828}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#e8eaf6,#c5cae9);min-height:100vh;color:#212121}
+.container{max-width:1000px;margin:0 auto;padding:20px}
+.header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:30px;border-radius:16px;text-align:center;margin-bottom:30px;box-shadow:0 8px 32px rgba(26,35,126,.3)}
+.header h1{font-size:2em}.header h2{font-size:1.2em;font-weight:400;opacity:.9;margin-top:5px}.header .sub{font-size:.9em;opacity:.8;margin-top:8px}
+.logo{width:80px;height:80px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:2em;color:var(--primary);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.card{background:#fff;padding:30px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-bottom:30px}
+.card h3{color:var(--primary);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--accent);font-size:1.3em}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-weight:600;margin-bottom:6px;color:var(--secondary)}
+.form-group input,.form-group select{width:100%;padding:12px 16px;border:2px solid #e0e0e0;border-radius:10px;font-size:1em;transition:.3s}
+.form-group input:focus,.form-group select:focus{border-color:var(--secondary);outline:none;box-shadow:0 0 0 3px rgba(13,71,161,.15)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.timer-bar{background:#fff;padding:15px 25px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;box-shadow:0 4px 16px rgba(0,0,0,.08);position:sticky;top:10px;z-index:100}
+.timer-display{font-size:1.8em;font-weight:700;color:var(--primary);font-family:'Courier New',monospace}
+.timer-display.warn{color:var(--accent)}.timer-display.danger{color:var(--danger);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.progress-info{font-size:.95em;color:#666}
+.progress-bar{width:200px;height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden;margin-top:5px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--secondary),var(--accent));transition:width .5s;border-radius:4px}
+.q-card{background:#fff;padding:30px;border-radius:16px;margin-bottom:25px;box-shadow:0 4px 16px rgba(0,0,0,.06);border-left:5px solid var(--secondary);animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.q-card.done{border-left-color:var(--success)}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--primary);color:#fff;border-radius:50%;font-weight:700;font-size:.9em;margin-right:12px;flex-shrink:0}
+.q-head{display:flex;align-items:flex-start;margin-bottom:15px}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.75em;font-weight:600;margin-bottom:10px}
+.b-logika{background:#e3f2fd;color:#1565c0}.b-pola{background:#fce4ec;color:#c62828}.b-mat{background:#e8f5e9;color:#2e7d32}
+.b-ver{background:#fff3e0;color:#e65100}.b-spas{background:#f3e5f5;color:#7b1fa2}.b-mem{background:#e0f7fa;color:#00838f}.b-anal{background:#fff8e1;color:#ff6f00}
+.q-text{font-size:1.05em;line-height:1.7;color:#212121;margin-bottom:15px}
+.options{display:grid;gap:12px}
+.opt-label{display:flex;align-items:center;padding:15px 18px;border:2px solid #e8e8e8;border-radius:12px;cursor:pointer;transition:.2s;font-size:.95em;background:#fff}
+.opt-label:hover{border-color:var(--secondary);background:#f5f5f5;transform:translateX(5px)}
+.opt-label input[type="radio"]{display:none}
+.opt-label .rc{width:24px;height:24px;border:2px solid #ccc;border-radius:50%;margin-right:15px;flex-shrink:0;transition:.2s;position:relative}
+.opt-label input:checked+.rc{border-color:var(--secondary);background:var(--secondary)}
+.opt-label input:checked+.rc::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;background:#fff;border-radius:50%}
+.opt-label.sel{border-color:var(--secondary);background:#e8eaf6;box-shadow:0 2px 8px rgba(13,71,161,.2)}
+.opt-content{display:flex;align-items:center;width:100%;gap:15px}.opt-text{flex:1}
+.btn{padding:14px 32px;border:none;border-radius:12px;font-size:1em;font-weight:600;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 4px 16px rgba(26,35,126,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,35,126,.4)}
+.btn-success{background:linear-gradient(135deg,var(--success),#43a047);color:#fff;box-shadow:0 4px 16px rgba(46,125,50,.3)}
+.btn-accent{background:linear-gradient(135deg,var(--accent),#ff8f00);color:#fff;box-shadow:0 4px 16px rgba(255,111,0,.3)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.btn-group{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.q-nav{background:#fff;padding:20px;border-radius:16px;margin-bottom:25px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.nav-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.nav-btn{width:100%;aspect-ratio:1;border:2px solid #e0e0e0;border-radius:8px;background:#fff;cursor:pointer;font-weight:600;font-size:.8em;transition:.2s}
+.nav-btn:hover{border-color:var(--secondary)}.nav-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}.nav-btn.answered{background:#e8f5e9;border-color:var(--success);color:var(--success)}
+.results-section{display:none;background:#fff;padding:40px;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.1);margin-top:30px}
+.score-circle{width:200px;height:200px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 30px}
+.score-circle .sv{font-size:3.5em;font-weight:800;color:#fff;line-height:1}.score-circle .sl{font-size:1em;color:rgba(255,255,255,.9);margin-top:5px}
+.grade-badge{display:inline-block;padding:8px 24px;border-radius:30px;font-size:1.2em;font-weight:700;margin:15px 0}
+.rtable{width:100%;border-collapse:collapse;margin:20px 0;font-size:.9em}
+.rtable th,.rtable td{padding:12px 16px;text-align:left;border-bottom:1px solid #e0e0e0}
+.rtable th{background:var(--primary);color:#fff;font-weight:600}
+.acard{background:#f8f9ff;border:1px solid #e0e0e0;border-radius:12px;padding:20px;margin:15px 0}
+.acard h4{color:var(--primary);margin-bottom:10px;font-size:1.1em}
+.acard ul{padding-left:20px}.acard ul li{margin-bottom:5px;line-height:1.6}
+.sbar{height:12px;background:#e0e0e0;border-radius:6px;overflow:hidden;margin:5px 0 15px}
+.sfill{height:100%;border-radius:6px;transition:width 1s ease}
+@media(max-width:768px){.form-row{grid-template-columns:1fr}.nav-grid{grid-template-columns:repeat(5,1fr)}.header h1{font-size:1.5em}.container{padding:10px}.timer-bar{flex-direction:column;gap:10px}.btn-group{flex-direction:column}.btn{width:100%;justify-content:center}}
+.hidden{display:none!important}
+.loading-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999}
+.spinner{width:60px;height:60px;border:5px solid #e0e0e0;border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pdf-box{background:#e8f5e9;border:2px dashed var(--success);padding:20px;border-radius:12px;text-align:center;margin:20px 0}
+.pdf-box p{font-weight:600;color:var(--success);margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="loading-overlay hidden" id="loader"><div class="spinner"></div><p style="margin-top:15px;font-weight:600;color:var(--primary)">Memproses...</p></div>
+<div class="container">
+<div class="header"><div class="logo">🎓</div><h1>TES KECERDASAN INTELEKTUAL (IQ)</h1><h2>SMP Negeri 56 Jakarta</h2><p class="sub">Standar Nasional & Internasional | Kelas IX | 100 Soal | 90 Menit</p></div>
+<div class="card" id="identityForm"><h3>📋 Identitas Peserta</h3><div class="form-row"><div class="form-group"><label>Nama Lengkap *</label><input type="text" id="nama" placeholder="Nama lengkap" required></div><div class="form-group"><label>NIS *</label><input type="text" id="nis" placeholder="Nomor Induk Siswa" required></div></div><div class="form-row"><div class="form-group"><label>Kelas *</label><select id="kelas" required><option value="">-- Pilih --</option><option>IX-A</option><option>IX-B</option><option>IX-C</option><option>IX-D</option><option>IX-E</option><option>IX-F</option><option>IX-G</option><option>IX-H</option></select></div><div class="form-group"><label>Tanggal</label><input type="date" id="tgl" readonly></div></div><div class="btn-group"><button class="btn btn-primary" onclick="startTest()">🚀 Mulai Tes</button></div></div>
+<div class="timer-bar hidden" id="timerBar"><div><span style="font-size:.85em;color:#666">⏱ Waktu</span><div class="timer-display" id="timerDisp">90:00</div></div><div class="progress-info"><span id="progText">0/100 dijawab</span><div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div></div></div>
+<div class="q-nav hidden no-print" id="qNav"><h4 style="margin-bottom:12px;color:var(--primary)">📑 Navigasi</h4><div class="nav-grid" id="navGrid"></div></div>
+<div id="testArea" class="hidden"></div>
+<div id="pdfDownloadArea" class="hidden"></div>
+<div class="btn-group hidden no-print" id="submitGroup"></div>
+<div class="results-section" id="resultsSection"></div>
+</div>
+<script>
+// 🔑 GANTI URL INI DENGAN URL DEPLOYMENT WEB APP ANDA
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbw-Zxnq79yd1wMvFkaVTo4UhD5EqKenvxqc5vkutOwlnl7LFbQ9GG8d4-UytGni3MQq/exec';
+
+const Q=[
+{id:1,c:"logika",cl:"Penalaran Logis",q:"Jika semua dokter adalah orang pintar, dan sebagian orang pintar adalah penulis, maka pernyataan yang PALING TEPAT adalah:",o:["Semua dokter adalah penulis","Sebagian dokter mungkin adalah penulis","Tidak ada dokter yang penulis","Semua penulis adalah dokter"],a:1},
+{id:2,c:"logika",cl:"Penalaran Logis",q:"Andi lebih tinggi dari Budi. Cici lebih pendek dari Budi. Dedi lebih tinggi dari Andi. Siapakah yang paling pendek?",o:["Andi","Budi","Cici","Dedi"],a:2},
+{id:3,c:"logika",cl:"Penalaran Logis",q:"Semua kucing berkaki empat. Beberapa hewan berkaki empat bisa berenang. Maka:",o:["Semua kucing bisa berenang","Beberapa kucing bisa berenang","Kucing adalah hewan berkaki empat","Tidak ada kucing yang bisa berenang"],a:2},
+{id:4,c:"logika",cl:"Penalaran Logis",q:"Jika hujan, maka jalanan basah. Jalanan tidak basah. Kesimpulan yang benar:",o:["Tidak hujan","Hujan deras","Jalanan sedang diperbaiki","Tidak bisa ditentukan"],a:0},
+{id:5,c:"logika",cl:"Penalaran Logis",q:"Dalam ruangan ada 5 orang. Setiap orang berjabat tangan dengan semua orang lainnya. Berapa total jabat tangan?",o:["10","15","20","25"],a:0},
+{id:6,c:"logika",cl:"Penalaran Logis",q:"Jika A = B, B = C, dan C > D, maka:",o:["A > D","A = D","A < D","Tidak bisa ditentukan"],a:0},
+{id:7,c:"logika",cl:"Penalaran Logis",q:"Seorang petani memiliki 17 ekor kambing. Semua kecuali 9 mati. Berapa kambing yang tersisa?",o:["8","9","0","17"],a:1},
+{id:8,c:"logika",cl:"Penalaran Logis",q:"Jika 'semua siswa rajin belajar' adalah SALAH, maka pernyataan yang PASTI benar:",o:["Tidak ada siswa yang rajin belajar","Sebagian siswa tidak rajin belajar","Semua siswa malas","Sebagian siswa rajin"],a:1},
+{id:9,c:"logika",cl:"Penalaran Logis",q:"X lebih besar dari Y. Z lebih kecil dari Y. W lebih besar dari X. Urutan dari terkecil:",o:["W, X, Y, Z","Z, Y, X, W","Z, X, Y, W","Y, Z, X, W"],a:1},
+{id:10,c:"logika",cl:"Penalaran Logis",q:"Jam menunjukkan pukul 3:15. Berapa derajat sudut antara jarum jam dan jarum menit?",o:["0°","7.5°","15°","90°"],a:1},
+{id:11,c:"logika",cl:"Penalaran Logis",q:"Jika beberapa A adalah B, dan semua B adalah C, maka:",o:["Semua A adalah C","Beberapa A adalah C","Tidak ada A yang C","Semua C adalah A"],a:1},
+{id:12,c:"logika",cl:"Penalaran Logis",q:"Kelas: 30 suka Matematika, 25 suka B. Inggris, 15 suka keduanya. Total siswa?",o:["40","50","55","70"],a:0},
+{id:13,c:"logika",cl:"Penalaran Logis",q:"Jika hari ini Rabu, maka 100 hari lagi adalah hari:",o:["Senin","Selasa","Rabu","Kamis"],a:0},
+{id:14,c:"logika",cl:"Penalaran Logis",q:"Semua A adalah B. Beberapa B adalah C. Kesimpulan yang pasti:",o:["Semua A adalah C","Beberapa A mungkin C","Tidak ada A yang C","Semua C adalah A"],a:1},
+{id:15,c:"logika",cl:"Penalaran Logis",q:"3 mesin memproduksi 90 barang dalam 5 jam. Berapa barang yang diproduksi 5 mesin dalam 3 jam?",o:["75","90","100","120"],a:1},
+{id:16,c:"pola",cl:"Pengenalan Pola",q:"Pola: 2, 6, 18, 54, ... Angka selanjutnya:",o:["108","162","72","216"],a:1},
+{id:17,c:"pola",cl:"Pengenalan Pola",q:"Pola: 1, 4, 9, 16, 25, ... Angka selanjutnya:",o:["30","35","36","49"],a:2},
+{id:18,c:"pola",cl:"Pengenalan Pola",q:"Pola: A, C, F, J, O, ... Huruf selanjutnya:",o:["S","T","U","V"],a:2},
+{id:19,c:"pola",cl:"Pengenalan Pola",q:"Pola: 3, 5, 9, 17, 33, ... Angka selanjutnya:",o:["49","55","65","67"],a:2},
+{id:20,c:"pola",cl:"Pengenalan Pola",q:"Pola: Z, X, U, Q, ... Huruf selanjutnya:",o:["M","N","L","K"],a:2},
+{id:21,c:"pola",cl:"Pengenalan Pola",q:"Pola: 1, 1, 2, 3, 5, 8, 13, ... Angka selanjutnya:",o:["18","20","21","26"],a:2},
+{id:22,c:"pola",cl:"Pengenalan Pola",q:"Pola: 100, 95, 85, 70, 50, ... Angka selanjutnya:",o:["25","30","20","35"],a:0},
+{id:23,c:"pola",cl:"Pengenalan Pola",q:"Pola: AB, BC, CD, DE, EF, ... Selanjutnya:",o:["FG","GH","EG","FH"],a:0},
+{id:24,c:"pola",cl:"Pengenalan Pola",q:"Pola: 2, 3, 5, 8, 12, 17, ... Angka selanjutnya:",o:["22","23","24","25"],a:1},
+{id:25,c:"pola",cl:"Pengenalan Pola",q:"Pola: 1, 8, 27, 64, 125, ... Angka selanjutnya:",o:["196","216","256","343"],a:1},
+{id:26,c:"pola",cl:"Pengenalan Pola",q:"Pola: A1, B4, C9, D16, ... Selanjutnya:",o:["E20","E25","F25","F36"],a:1},
+{id:27,c:"pola",cl:"Pengenalan Pola",q:"Pola: 5, 10, 20, 40, 80, ... Angka selanjutnya:",o:["120","140","160","180"],a:2},
+{id:28,c:"pola",cl:"Pengenalan Pola",q:"Pola: 1, 3, 6, 10, 15, 21, ... Angka selanjutnya:",o:["26","28","30","32"],a:1},
+{id:29,c:"matematika",cl:"Penalaran Matematis",q:"Jika 3x + 7 = 22, maka x =",o:["3","4","5","6"],a:2},
+{id:30,c:"matematika",cl:"Penalaran Matematis",q:"Persegi panjang: panjang 12 cm, lebar 8 cm. Kelilingnya?",o:["20 cm","40 cm","96 cm","48 cm"],a:1},
+{id:31,c:"matematika",cl:"Penalaran Matematis",q:"Rata-rata 5 bilangan = 20. Jika ditambah 1 bilangan, rata-rata jadi 22. Bilangan yang ditambah?",o:["30","32","28","25"],a:1},
+{id:32,c:"matematika",cl:"Penalaran Matematis",q:"Diskon 25%. Harga awal Rp 200.000. Harga setelah diskon?",o:["Rp 125.000","Rp 150.000","Rp 175.000","Rp 160.000"],a:1},
+{id:33,c:"matematika",cl:"Penalaran Matematis",q:"Berapa 15% dari 240?",o:["32","34","36","38"],a:2},
+{id:34,c:"matematika",cl:"Penalaran Matematis",q:"Jika 2^x = 64, maka x =",o:["4","5","6","8"],a:2},
+{id:35,c:"matematika",cl:"Penalaran Matematis",q:"Mobil menempuh 240 km dalam 3 jam. Kecepatan rata-rata?",o:["60 km/jam","70 km/jam","80 km/jam","90 km/jam"],a:2},
+{id:36,c:"matematika",cl:"Penalaran Matematis",q:"Uang Ani : Budi = 3 : 5. Total Rp 640.000. Uang Ani?",o:["Rp 240.000","Rp 280.000","Rp 320.000","Rp 360.000"],a:0},
+{id:37,c:"matematika",cl:"Penalaran Matematis",q:"Tabung: r = 7 cm, t = 10 cm. Volume? (π = 22/7)",o:["1.540 cm³","1.240 cm³","1.640 cm³","1.440 cm³"],a:0},
+{id:38,c:"matematika",cl:"Penalaran Matematis",q:"Jika a + b = 10 dan a - b = 4, maka a × b =",o:["20","21","24","28"],a:1},
+{id:39,c:"matematika",cl:"Penalaran Matematis",q:"3/4 + 2/5 =",o:["17/20","5/9","1/2","11/20"],a:0},
+{id:40,c:"matematika",cl:"Penalaran Matematis",q:"Segitiga: alas 12 cm, tinggi 8 cm. Luas?",o:["48 cm²","96 cm²","24 cm²","40 cm²"],a:0},
+{id:41,c:"matematika",cl:"Penalaran Matematis",q:"x² - 5x + 6 = 0. Nilai x?",o:["2 dan 3","1 dan 6","-2 dan -3","5 dan 1"],a:0},
+{id:42,c:"matematika",cl:"Penalaran Matematis",q:"Banyak cara menyusun 4 buku berbeda?",o:["12","16","24","48"],a:2},
+{id:43,c:"matematika",cl:"Penalaran Matematis",q:"Log 2 = 0.3010, Log 3 = 0.4771. Log 6 =",o:["0.1761","0.7781","0.6020","0.9542"],a:1},
+{id:44,c:"matematika",cl:"Penalaran Matematis",q:"Lingkaran diameter 14 cm. Keliling? (π = 22/7)",o:["22 cm","44 cm","88 cm","154 cm"],a:1},
+{id:45,c:"verbal",cl:"Penalaran Verbal",q:"GELAP : TERANG = ... : ...",o:["Panas : Dingin","Dingin : Beku","Panas : Api","Terang : Matahari"],a:0},
+{id:46,c:"verbal",cl:"Penalaran Verbal",q:"Manakah yang TIDAK termasuk: Elang, Rajawali, Merpati, Garuda, Albatros?",o:["Elang","Rajawali","Merpati","Garuda"],a:2},
+{id:47,c:"verbal",cl:"Penalaran Verbal",q:"DOKTER : PASIEN = GURU : ...",o:["Sekolah","Siswa","Pelajaran","Kelas"],a:1},
+{id:48,c:"verbal",cl:"Penalaran Verbal",q:"Sinonim 'EPITOMI':",o:["Contoh terbaik","Bagian kecil","Ringkasan","Penjelasan"],a:0},
+{id:49,c:"verbal",cl:"Penalaran Verbal",q:"Antonim 'SEMENTARA':",o:["Sesaat","Abadi","Singkat","Cepat"],a:1},
+{id:50,c:"verbal",cl:"Penalaran Verbal",q:"PENA : MENULIS = MATA : ...",o:["Berjalan","Melihat","Mendengar","Makan"],a:1},
+{id:51,c:"verbal",cl:"Penalaran Verbal",q:"'Ilmuwan harus memiliki rasa ___ yang tinggi.'",o:["Takut","Ingin tahu","Malas","Bosan"],a:1},
+{id:52,c:"verbal",cl:"Penalaran Verbal",q:"Jika 'BACA' = 2131, 'TULIS' = 202112919, maka 'MATH' =",o:["131208","121209","131198","141208"],a:0},
+{id:53,c:"verbal",cl:"Penalaran Verbal",q:"LAUT : IKAN = UDARA : ...",o:["Awan","Burung","Pesawat","Oksigen"],a:1},
+{id:54,c:"verbal",cl:"Penalaran Verbal",q:"Sinonim 'AMBIGU':",o:["Jelas","Ragu-ragu","Tegas","Pasti"],a:1},
+{id:55,c:"verbal",cl:"Penalaran Verbal",q:"BUKU : PERPUSTAKAAN = PESAWAT : ...",o:["Terbang","Bandara","Pilot","Penumpang"],a:1},
+{id:56,c:"verbal",cl:"Penalaran Verbal",q:"Antonim 'PROGRESIF':",o:["Maju","Regresif","Aktif","Positif"],a:1},
+{id:57,c:"verbal",cl:"Penalaran Verbal",q:"'JAKARTA' = 'KCTCMTB'. Maka 'BANDUNG' =",o:["DCPFVPI","DCPFVOI","DCOEVPI","DCPFUPI"],a:0},
+{id:58,c:"spasial",cl:"Kemampuan Spasial",q:"Kubus dipotong melalui diagonal bidang. Bentuk penampang:",o:["Segitiga","Persegi","Persegi panjang","Trapesium"],a:2},
+{id:59,c:"spasial",cl:"Kemampuan Spasial",q:"Jam di cermin menunjukkan 10:10. Waktu sebenarnya?",o:["01:50","02:10","01:10","02:50"],a:0},
+{id:60,c:"spasial",cl:"Kemampuan Spasial",q:"Jumlah sisi balok?",o:["4","6","8","12"],a:1},
+{id:61,c:"spasial",cl:"Kemampuan Spasial",q:"Segitiga sama sisi diputar 120° mengelilingi titik pusat. Posisi:",o:["Berubah total","Tetap sama","Terbalik","Berubah bentuk"],a:1},
+{id:62,c:"spasial",cl:"Kemampuan Spasial",q:"Menghadap Utara → belok 90° kanan → belok 180°. Arah sekarang?",o:["Utara","Selatan","Timur","Barat"],a:2},
+{id:63,c:"spasial",cl:"Kemampuan Spasial",q:"Jaring-jaring kubus terdiri dari berapa persegi?",o:["4","5","6","8"],a:2},
+{id:64,c:"spasial",cl:"Kemampuan Spasial",q:"Titik sudut prisma segitiga?",o:["4","5","6","8"],a:2},
+{id:65,c:"spasial",cl:"Kemampuan Spasial",q:"Lingkaran dibagi 8 bagian sama besar. Derajat setiap bagian?",o:["30°","36°","45°","60°"],a:2},
+{id:66,c:"spasial",cl:"Kemampuan Spasial",q:"Kubus memiliki berapa rusuk?",o:["6","8","10","12"],a:3},
+{id:67,c:"spasial",cl:"Kemampuan Spasial",q:"Persegi diputar 45°. Bentuk yang terlihat:",o:["Persegi","Belah ketupat","Persegi panjang","Trapesium"],a:1},
+{id:68,c:"spasial",cl:"Kemampuan Spasial",q:"Simetri lipat persegi?",o:["2","3","4","8"],a:2},
+{id:69,c:"spasial",cl:"Kemampuan Spasial",q:"Diameter lingkaran 20 cm. Luas? (π = 3.14)",o:["314 cm²","628 cm²","157 cm²","1256 cm²"],a:0},
+{id:70,c:"spasial",cl:"Kemampuan Spasial",q:"Limas segi empat memiliki berapa sisi?",o:["4","5","6","8"],a:1},
+{id:71,c:"spasial",cl:"Kemampuan Spasial",q:"Segitiga siku-siku: sisi 3 cm dan 4 cm. Sisi miring?",o:["5 cm","6 cm","7 cm","8 cm"],a:0},
+{id:72,c:"memori",cl:"Memori & Perhatian",q:"Deretan: 7, 3, 9, 1, 5, 8, 2, 4, 6. Jumlah angka > 5?",o:["3","4","5","2"],a:0},
+{id:73,c:"memori",cl:"Memori & Perhatian",q:"'Kucing hitam itu berlari dengan cepat melewati taman yang indah dan melompat ke atas pagar.' Berapa kata dengan huruf 'a'?",o:["4","5","6","7"],a:1},
+{id:74,c:"memori",cl:"Memori & Perhatian",q:"M, K, B, J, A, R, T, A. Diurutkan alfabetis, huruf ke-4:",o:["A","B","J","K"],a:2},
+{id:75,c:"memori",cl:"Memori & Perhatian",q:"A=1, B=2, ... Z=26. Nilai 'KOTA'?",o:["56","58","60","62"],a:1},
+{id:76,c:"memori",cl:"Memori & Perhatian",q:"Apel, Mangga, Jeruk, Anggur, Pisang. Urut jumlah huruf (sedikit→banyak), posisi ke-3:",o:["Apel","Jeruk","Mangga","Anggur"],a:1},
+{id:77,c:"memori",cl:"Memori & Perhatian",q:"2, 4, 4, 6, 8, 8, 10, 12, 12, 14. Angka yang muncul 2 kali?",o:["2","3","4","5"],a:1},
+{id:78,c:"memori",cl:"Memori & Perhatian",q:"Kata 'INTELEKTUAL'. Berapa huruf vokal?",o:["4","5","6","7"],a:1},
+{id:79,c:"memori",cl:"Memori & Perhatian",q:"Angka 357924681. Jumlah angka ganjil?",o:["4","5","6","7"],a:1},
+{id:80,c:"memori",cl:"Memori & Perhatian",q:"Kata 'PENDIDIKAN'. Berapa huruf muncul > 1 kali?",o:["1","2","3","4"],a:1},
+{id:81,c:"memori",cl:"Memori & Perhatian",q:"12, 15, 18, 21, 24, 27. Jumlah semua?",o:["107","117","127","137"],a:1},
+{id:82,c:"memori",cl:"Memori & Perhatian",q:"A=1, B=2, ... Z=26. Nilai 'IQ'?",o:["25","26","27","28"],a:2},
+{id:83,c:"memori",cl:"Memori & Perhatian",q:"Z, Y, X, W, V, U, T. Huruf ke-5 dari belakang:",o:["W","X","Y","Z"],a:1},
+{id:84,c:"memori",cl:"Memori & Perhatian",q:"Merah, Kuning, Hijau, Biru, Ungu. Urut panjang gelombang (pendek→panjang), ke-3:",o:["Hijau","Kuning","Biru","Merah"],a:0},
+{id:85,c:"memori",cl:"Memori & Perhatian",q:"987654321. Angka yang > 5?",o:["3","4","5","6"],a:1},
+{id:86,c:"analitis",cl:"Penalaran Analitis",q:"Lomba: Andi lebih cepat dari Budi. Cici lebih lambat dari Dedi. Budi lebih cepat dari Cici. Paling cepat?",o:["Andi","Budi","Cici","Dedi"],a:0},
+{id:87,c:"analitis",cl:"Penalaran Analitis",q:"Semua A adalah B. Tidak ada B yang C. Maka:",o:["Semua A adalah C","Tidak ada A yang C","Beberapa A adalah C","Semua C adalah A"],a:1},
+{id:88,c:"analitis",cl:"Penalaran Analitis",q:"Keluarga: ayah, ibu, 3 anak. Setiap anak punya 2 saudara. Total anggota?",o:["4","5","6","7"],a:1},
+{id:89,c:"analitis",cl:"Penalaran Analitis",q:"5 orang selesaikan pekerjaan 12 hari. 3 orang butuh berapa hari?",o:["15 hari","18 hari","20 hari","24 hari"],a:2},
+{id:90,c:"analitis",cl:"Penalaran Analitis",q:"60% suka MTK, 50% suka B. Inggris, 30% suka keduanya. Persen yang tidak suka keduanya?",o:["10%","20%","30%","40%"],a:1},
+{id:91,c:"analitis",cl:"Penalaran Analitis",q:"A > B, C < D, B > D. Paling ringan?",o:["A","B","C","D"],a:2},
+{id:92,c:"analitis",cl:"Penalaran Analitis",q:"Beli Rp 80.000, jual Rp 100.000. Persen untung?",o:["20%","25%","30%","35%"],a:1},
+{id:93,c:"analitis",cl:"Penalaran Analitis",q:"1 Januari 2025 = Rabu. 1 Maret 2025 = hari?",o:["Sabtu","Minggu","Senin","Selasa"],a:0},
+{id:94,c:"analitis",cl:"Penalaran Analitis",q:"Andi posisi ke-15 dari depan, ke-20 dari belakang. Total orang?",o:["33","34","35","36"],a:1},
+{id:95,c:"analitis",cl:"Penalaran Analitis",q:"3x + 2y = 18, x + y = 7. Nilai x?",o:["2","3","4","5"],a:2},
+{id:96,c:"analitis",cl:"Penalaran Analitis",q:"Mobil 180 km dengan kecepatan 60 km/jam. Waktu?",o:["2 jam","2.5 jam","3 jam","3.5 jam"],a:2},
+{id:97,c:"analitis",cl:"Penalaran Analitis",q:"A:B = 2:3, B:C = 4:5. A:C = ?",o:["5:6","6:5","8:15","15:8"],a:2},
+{id:98,c:"analitis",cl:"Penalaran Analitis",q:"Kotak: 5 merah, 3 biru, 2 hijau. Peluang ambil bola biru?",o:["1/10","3/10","1/3","1/2"],a:1},
+{id:99,c:"analitis",cl:"Penalaran Analitis",q:"2^x = 8 dan 3^y = 27. x + y = ?",o:["4","5","6","7"],a:2},
+{id:100,c:"analitis",cl:"Penalaran Analitis",q:"Persegi panjang: luas 96 cm², panjang 12 cm. Lebar?",o:["6 cm","8 cm","10 cm","12 cm"],a:1}
+];
+let timerInt=null, timeRem=5400, answers={}, startTime=null, currentQIndex=0;
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('tgl').valueAsDate=new Date()});
+function startTest(){
+if(!document.getElementById('nama').value.trim()||!document.getElementById('nis').value.trim()||!document.getElementById('kelas').value){alert('⚠️ Lengkapi data identitas!');return}
+document.getElementById('identityForm').classList.add('hidden');
+document.getElementById('timerBar').classList.remove('hidden');
+document.getElementById('qNav').classList.remove('hidden');
+document.getElementById('testArea').classList.remove('hidden');
+document.getElementById('submitGroup').classList.remove('hidden');
+currentQIndex=0; renderQuestion(); renderNav(); startTimer(); startTime=Date.now();
+}
+function renderQuestion(){
+const q=Q[currentQIndex];
+let opts=q.o.map((o,i)=>{
+const isSelected=answers[q.id]===i;
+return `<label class="opt-label ${isSelected?'sel':''}" id="o${q.id}_${i}" onclick="pick(${q.id},${i})"><input type="radio" name="q${q.id}" value="${i}" ${isSelected?'checked':''}><span class="rc"></span><div class="opt-content"><span class="opt-text">${String.fromCharCode(65+i)}. ${o}</span></div></label>`
+}).join('');
+const isLast=currentQIndex===Q.length-1;
+document.getElementById('testArea').innerHTML=`
+<div class="q-card ${answers[q.id]!==undefined?'done':''}" id="qc${q.id}">
+<span class="badge b-${q.c==='matematika'?'mat':q.c==='verbal'?'ver':q.c==='spasial'?'spas':q.c==='memori'?'mem':q.c==='analitis'?'anal':q.c==='pola'?'pola':'logika'}">${q.cl}</span>
+<div class="q-head"><span class="q-num">${q.id}</span><div class="q-text">${q.q}</div></div>
+<div class="options">${opts}</div></div>
+<div class="btn-group no-print" style="margin-top:20px">
+<button class="btn btn-primary" onclick="prevQ()" ${currentQIndex===0?'disabled':''}>⬅️ Sebelumnya</button>
+<button class="btn ${isLast?'btn-success':'btn-primary'}" onclick="${isLast?'submitTest()':'nextQ()'}">${isLast?'📤 Submit & Lihat Hasil':'Selanjutnya ➡️'}</button></div>`;
+}
+function pick(qid,idx){answers[qid]=idx;document.querySelectorAll('.opt-label').forEach(el=>el.classList.remove('sel'));document.getElementById(`o${qid}_${idx}`).classList.add('sel');document.getElementById(`qc${qid}`).classList.add('done');document.getElementById(`n${qid}`).classList.add('answered');updProg()}
+function nextQ(){if(currentQIndex<Q.length-1){currentQIndex++;renderQuestion();updateNavHighlight()}}
+function prevQ(){if(currentQIndex>0){currentQIndex--;renderQuestion();updateNavHighlight()}}
+function jumpToQ(idx){currentQIndex=idx;renderQuestion();updateNavHighlight()}
+function updateNavHighlight(){document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',i===currentQIndex))}
+function updProg(){let a=Object.keys(answers).length,t=Q.length;document.getElementById('progText').textContent=`${a}/${t} dijawab`;document.getElementById('progFill').style.width=`${(a/t)*100}%`}
+function renderNav(){let h='';Q.forEach((q,i)=>h+=`<button class="nav-btn" id="n${q.id}" onclick="jumpToQ(${i})">${q.id}</button>`);document.getElementById('navGrid').innerHTML=h}
+function startTimer(){updDisp();timerInt=setInterval(()=>{timeRem--;updDisp();if(timeRem<=0){clearInterval(timerInt);alert('⏰ Waktu habis!');submitTest()}},1000)}
+function updDisp(){let m=Math.floor(timeRem/60),s=timeRem%60,d=document.getElementById('timerDisp');d.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;d.classList.remove('warn','danger');if(timeRem<=300)d.classList.add('danger');else if(timeRem<=600)d.classList.add('warn')}
+function calc(){let tc=0,cs={},ct={},cc={};Q.forEach(q=>{if(!ct[q.c])ct[q.c]=cc[q.c]=0;ct[q.c]++;if(answers[q.id]===q.a){tc++;cc[q.c]++}});let iq=Math.round(55+(tc/Q.length)*90);for(let c in ct)cs[c]=Math.round((cc[c]/ct[c])*100);return{tc,tw:Q.length-tc,rs:tc,ms:Q.length,iq,cs,cc,ct}}
+function getGrade(iq){let g=[{min:140,max:999,g:"Sangat Superior (Gifted)",ge:"Very Superior / Gifted",clr:"#1a237e",d:"Kecerdasan luar biasa. Potensi sangat tinggi untuk akademik dan penelitian.",pct:"0.1%",per:"99.9"},{min:130,max:139,g:"Superior",ge:"Superior",clr:"#283593",d:"Kecerdasan sangat tinggi. Analisis dan pemecahan masalah sangat baik.",pct:"2.2%",per:"97.7"},{min:120,max:129,g:"Di Atas Rata-rata (Cerdas)",ge:"Above Average / Bright",clr:"#3949ab",d:"Kecerdasan di atas rata-rata. Mampu memahami konsep kompleks.",pct:"6.7%",per:"90.9"},{min:110,max:119,g:"Rata-rata Tinggi",ge:"High Average",clr:"#5c6bc0",d:"Kecerdasan baik. Belajar cepat dan paham materi baru.",pct:"16.1%",per:"84.1"},{min:90,max:109,g:"Rata-rata (Normal)",ge:"Average / Normal",clr:"#7986cb",d:"Kecerdasan normal. Mampu mengikuti pembelajaran dengan baik.",pct:"50%",per:"50"},{min:80,max:89,g:"Rata-rata Rendah",ge:"Low Average",clr:"#9fa8da",d:"Perlu usaha lebih dalam pembelajaran.",pct:"16.1%",per:"16.1"},{min:70,max:79,g:"Batas (Borderline)",ge:"Borderline",clr:"#b0bec5",d:"Membutuhkan pendekatan pembelajaran khusus.",pct:"6.7%",per:"2.3"},{min:55,max:69,g:"Sangat Rendah",ge:"Extremely Low",clr:"#cfd8dc",d:"Membutuhkan pendampingan khusus.",pct:"2.2%",per:"0.1"}];for(let x of g)if(iq>=x.min&&iq<=x.max)return x;return g[g.length-1]}
+async function submitTest(){
+let a=Object.keys(answers).length;
+if(a<Q.length&&!confirm(`⚠️ ${Q.length-a} soal belum dijawab. Yakin submit?`))return;
+clearInterval(timerInt);
+document.getElementById('loader').classList.remove('hidden');
+let r=calc(),gr=getGrade(r.iq),nm=document.getElementById('nama').value.trim(),ni=document.getElementById('nis').value.trim(),kl=document.getElementById('kelas').value,tgl=document.getElementById('tgl').value;
+let wp=Math.round((Date.now()-startTime)/60000);
+let payload={nama:nm,nis:ni,kelas:kl,tanggal:tgl,rawScore:r.rs,maxScore:r.ms,correct:r.tc,wrong:r.tw,iqScore:r.iq,grade:gr.g,logikaScore:r.cs.logika||0,polaScore:r.cs.pola||0,matematikaScore:r.cs.matematika||0,verbalScore:r.cs.verbal||0,spasialScore:r.cs.spasial||0,memoriScore:r.cs.memori||0,analitisScore:r.cs.analitis||0,waktuPengerjaan:wp};
+
+try{
+  let res=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+  let result=await res.json();
+  console.log('GAS Response:', result);
+  if(result.status==='success'&&result.pdfUrl){
+    let pda=document.getElementById('pdfDownloadArea');
+    pda.classList.remove('hidden');
+    pda.innerHTML=`<div class="pdf-box"><p>✅ Data berhasil disimpan & PDF telah dibuat!</p><a href="${result.pdfUrl}" target="_blank" class="btn btn-accent" style="text-decoration:none;margin-top:10px">📄 Download Laporan Hasil Analisis (PDF)</a></div>`;
+  } else { console.warn('PDF gagal:', result.message) }
+}catch(e){console.error('Gagal kirim:', e); alert('Gagal mengirim data. Periksa URL Web App atau koneksi.')}
+setTimeout(()=>{document.getElementById('loader').classList.add('hidden');showR(r,gr,nm,ni,kl,tgl)},800);
+}
+function showR(r,gr,nm,ni,kl,tgl){
+document.getElementById('timerBar').classList.add('hidden');document.getElementById('qNav').classList.add('hidden');document.getElementById('testArea').classList.add('hidden');document.getElementById('submitGroup').classList.add('hidden');
+let cN={logika:"Penalaran Logis",pola:"Pengenalan Pola",matematika:"Penalaran Matematis",verbal:"Penalaran Verbal",spasial:"Kemampuan Spasial",memori:"Memori & Perhatian",analitis:"Penalaran Analitis"};
+let cC={logika:"#1565c0",pola:"#c62828",matematika:"#2e7d32",verbal:"#e65100",spasial:"#7b1fa2",memori:"#00838f",analitis:"#ff6f00"};
+let sec=document.getElementById('resultsSection');sec.style.display='block';
+let cr='',ca='';
+for(let c of ['logika','pola','matematika','verbal','spasial','memori','analitis']){
+let sc=r.cs[c]||0,co=r.cc[c]||0,to=r.ct[c]||0,cl=cC[c],lb=cN[c];
+cr+=`<tr><td><span style="color:${cl};font-weight:600">${lb}</span></td><td style="text-align:center">${co}/${to}</td><td style="text-align:center"><span style="background:${cl};color:#fff;padding:4px 12px;border-radius:20px;font-weight:600">${sc}%</span></td><td><div class="sbar"><div class="sfill" style="width:${sc}%;background:${cl}"></div></div></td></tr>`;
+let tx=sc>=80?'Sangat baik. Pertahankan.':sc>=60?'Baik. Masih bisa ditingkatkan.':sc>=40?'Cukup. Perlu latihan lebih.': 'Perlu perhatian khusus.';
+ca+=`<div class="acard"><h4 style="color:${cl}">📊 ${lb} — ${sc}% (${co}/${to})</h4><p>${tx}</p></div>`;
+}
+sec.innerHTML=`<div style="text-align:center;margin-bottom:30px"><h2 style="color:var(--primary);font-size:1.8em">📋 LAPORAN HASIL TES IQ</h2><p style="color:#666">SMP Negeri 56 Jakarta</p></div>
+<div class="acard"><h4>👤 Data Peserta</h4><table class="rtable" style="margin:0"><tr><td style="width:180px;font-weight:600">Nama</td><td>${nm}</td></tr><tr><td style="font-weight:600">NIS</td><td>${ni}</td></tr><tr><td style="font-weight:600">Kelas</td><td>${kl}</td></tr><tr><td style="font-weight:600">Tanggal</td><td>${fmt(tgl)}</td></tr></table></div>
+<div style="text-align:center;margin:30px 0"><div class="score-circle" style="background:linear-gradient(135deg,${gr.color},${adj(gr.color,30)})"><div class="sv">${r.iq}</div><div class="sl">IQ Score</div></div><div class="grade-badge" style="background:${gr.color};color:#fff">${gr.g}</div></div>
+<div class="acard"><h4>📊 Ringkasan & Per Kategori</h4><table class="rtable"><tr><th>Kategori</th><th style="text-align:center">Benar/Total</th><th style="text-align:center">%</th><th style="width:150px">Grafik</th></tr>${cr}</table></div>
+<div class="acard"><h4>🔍 Analisis</h4>${ca}</div>
+<div class="btn-group no-print" style="margin-top:30px"><button class="btn btn-primary" onclick="window.print()">🖨️ Cetak Halaman</button><button class="btn btn-accent" onclick="location.reload()">🔄 Ulangi</button></div>`;
+sec.scrollIntoView({behavior:'smooth'});
+}
+function fmt(d){if(!d)return'-';let m=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],p=d.split('-');return`${parseInt(p[2])} ${m[parseInt(p[1])-1]} ${p[0]}`}
+function adj(h,a){h=h.replace('#','');let n=parseInt(h,16),r=Math.min(255,((n>>16)&0xff)+a),g=Math.min(255,((n>>8)&0xff)+a),b=Math.min(255,(n&0xff)+a);return`#${((r<<16)|(g<<8)|b).toString(16).padStart(6,'0')}`}
+</script>
+</body>
+</html>
